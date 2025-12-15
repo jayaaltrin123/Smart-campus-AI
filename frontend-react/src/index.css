@@ -1,0 +1,353 @@
+/* Import Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@300;400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Base Styles with Modern Typography */
+@layer base {
+
+    *,
+    *::before,
+    *::after {
+        box-sizing: border-box;
+    }
+
+    html {
+        font-size: 16px;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+        margin: 0;
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+            'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+            sans-serif;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        background-attachment: fixed;
+        min-height: 100vh;
+    }
+
+    code {
+        font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New', monospace;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
+        font-family: 'Outfit', 'Inter', sans-serif;
+        font-weight: 700;
+    }
+}
+
+/* Modern Glassmorphism Components */
+@layer components {
+    .glass-card {
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.15);
+    }
+
+    .glass-dark {
+        background: rgba(30, 30, 50, 0.8);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .gradient-primary {
+        background: linear-gradient(135deg, #6366F1 0%, #8B5CF6 100%);
+    }
+
+    .gradient-secondary {
+        background: linear-gradient(135deg, #8B5CF6 0%, #EC4899 100%);
+    }
+
+    .gradient-accent {
+        background: linear-gradient(135deg, #10B981 0%, #3B82F6 100%);
+    }
+
+    /* Smooth Animation Utilities */
+    .smooth-transition {
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .hover-lift {
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .hover-lift:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
+    }
+
+    /* Button Styles */
+    .btn-primary {
+        @apply px-6 py-3 bg-indigo-600 text-white rounded-lg font-semibold;
+        @apply transition-all duration-200 transform hover:scale-105;
+        @apply hover:bg-indigo-700 active:scale-95;
+        @apply shadow-md hover:shadow-lg;
+    }
+
+    .btn-secondary {
+        @apply px-6 py-3 bg-purple-600 text-white rounded-lg font-semibold;
+        @apply transition-all duration-200 transform hover:scale-105;
+        @apply hover:bg-purple-700 active:scale-95;
+        @apply shadow-md hover:shadow-lg;
+    }
+
+    /* Input Styles */
+    .input-modern {
+        @apply px-4 py-3 border-2 border-gray-200 rounded-lg;
+        @apply focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent;
+        @apply transition-all duration-200;
+        @apply hover:border-gray-300;
+    }
+
+    /* Card Styles */
+    .card-modern {
+        @apply bg-white rounded-2xl shadow-lg p-6;
+        @apply border border-gray-100;
+        @apply transition-all duration-300;
+    }
+
+    .card-modern:hover {
+        @apply shadow-xl;
+        transform: translateY(-2px);
+    }
+}
+
+/* Micro-Animations */
+@layer utilities {
+    .fade-in {
+        animation: fadeIn 0.5s ease-in;
+    }
+
+    .slide-in-up {
+        animation: slideInUp 0.6s ease-out;
+    }
+
+    .pulse-soft {
+        animation: pulseSoft 2s infinite;
+    }
+
+    @keyframes fadeIn {
+        from {
+            opacity: 0;
+        }
+
+        to {
+            opacity: 1;
+        }
+    }
+
+    @keyframes slideInUp {
+        from {
+            transform: translateY(30px);
+            opacity: 0;
+        }
+
+        to {
+            transform: translateY(0);
+            opacity: 1;
+        }
+    }
+
+    @keyframes pulseSoft {
+
+        0%,
+        100% {
+            opacity: 1;
+        }
+
+        50% {
+            opacity: 0.8;
+        }
+    }
+
+    /* Gradient Text */
+    .text-gradient {
+        background: linear-gradient(135deg, #6366F1 0%, #EC4899 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+}
+
+/* Responsive Design - Mobile First */
+@media (max-width: 640px) {
+
+    /* Mobile styles (320px - 640px) */
+    html {
+        font-size: 14px;
+    }
+
+    body {
+        padding: 0;
+    }
+
+    .container {
+        padding-left: 1rem;
+        padding-right: 1rem;
+    }
+
+    /* Adjust card padding for mobile */
+    .card-modern {
+        @apply p-4;
+    }
+
+    /* Stack grids vertically on mobile */
+    .grid {
+        @apply grid-cols-1;
+    }
+
+    /* Full-width buttons on mobile */
+    .btn-primary,
+    .btn-secondary {
+        @apply w-full;
+    }
+
+    /* Smaller text on mobile */
+    h1 {
+        font-size: 1.75rem;
+    }
+
+    h2 {
+        font-size: 1.5rem;
+    }
+
+    /* Adjust spacing */
+    .space-y-4> :not([hidden])~ :not([hidden]) {
+        margin-top: 0.75rem;
+    }
+
+    /* Chat height adjustment for mobile */
+    .h-\[600px\] {
+        height: 500px !important;
+    }
+
+    /* Tab text smaller on mobile */
+    .tab-button {
+        font-size: 0.875rem;
+        padding: 0.5rem 0.75rem;
+    }
+}
+
+@media (min-width: 641px) and (max-width: 1024px) {
+
+    /* Tablet styles (641px - 1024px) */
+    html {
+        font-size: 15px;
+    }
+
+    .container {
+        padding-left: 1.5rem;
+        padding-right: 1.5rem;
+    }
+
+    /* Two columns on tablet when appropriate */
+    .grid-cols-1.md\:grid-cols-2 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .grid-cols-1.md\:grid-cols-3 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    /* Adjust chat height for tablets */
+    .h-\[600px\] {
+        height: 550px !important;
+    }
+}
+
+@media (min-width: 1025px) {
+
+    /* Desktop styles (1025px+) */
+    .container {
+        max-width: 1280px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    /* Enable hover effects only on desktop */
+    .hover-desktop:hover {
+        transform: scale(1.02);
+    }
+}
+
+/* Print Styles */
+@media print {
+    body {
+        background: white;
+    }
+
+    .glass-card,
+    .card-modern {
+        box-shadow: none;
+        border: 1px solid #ddd;
+    }
+
+    button,
+    .btn-primary,
+    .btn-secondary {
+        display: none;
+    }
+}
+
+/* Dark Mode Support (Optional) */
+@media (prefers-color-scheme: dark) {
+    body {
+        background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+    }
+
+    .glass-card {
+        background: rgba(30, 30, 50, 0.95);
+        color: #f0f0f0;
+        border-color: rgba(255, 255, 255, 0.1);
+    }
+}
+
+/* Accessibility Improvements */
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* Focus Visible for Keyboard Navigation */
+:focus-visible {
+    outline: 3px solid #6366F1;
+    outline-offset: 2px;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(135deg, #6366F1 0%, #8B5CF6 100%);
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(135deg, #4F46E5 0%, #7C3AED 100%);
+}
